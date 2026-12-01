@@ -203,6 +203,18 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
         routerLink: ['/log-system'],
         visible: isAdmin
       },
+    {
+        label: 'Logout',
+  visible: isAuthenticated,
+  command: () => {
+    this.tokenService.clearTokens();
+    this.authService.notificarLogout();  // ✅ avisa todos os inscritos
+    this.carregaMenu();
+    this.cdr.detectChanges();
+    this.router.navigateByUrl("/");
+        }
+      }
+      ,
       {
         label: 'Sair',
   visible: isAuthenticated,
