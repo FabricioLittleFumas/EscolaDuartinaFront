@@ -8,7 +8,6 @@ import { ModalViewAluno } from '../modal-view-aluno/modal-view-aluno';
 import { RouterLink } from "@angular/router";
 import { ModalEditAluno } from '../modal-edit-aluno/modal-edit-aluno';
 import { ModalExcludeAluno } from '../modal-exclude-aluno/modal-exclude-aluno';
-import { ModalInsertAluno } from '../modal-insert-aluno/modal-insert-aluno';
 import { HttpHeaders } from '@angular/common/http';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
@@ -22,7 +21,7 @@ import { mensagemErroApi } from '../utils/http-error-message';
 @Component({
   standalone: true,
   selector: 'app-lista-alunos',
-  imports: [ToastModule, TableModule, SortIcon, ButtonModule, CommonModule, NgxLoadingModule, CapitalizePipe, ModalViewAluno, ModalEditAluno,ModalExcludeAluno,ModalInsertAluno],
+  imports: [ToastModule, TableModule, SortIcon, ButtonModule, CommonModule, NgxLoadingModule, CapitalizePipe, ModalViewAluno, ModalEditAluno, ModalExcludeAluno],
 templateUrl: './lista-alunos.html',
   providers: [MessageService],
   styleUrl: './lista-alunos.css',
@@ -31,7 +30,6 @@ export class ListaAlunos implements OnInit, OnDestroy {
   @ViewChild('modalViewAluno') modalEntrar!: ModalViewAluno;
   @ViewChild('modalEditAluno') modalEdit!: ModalEditAluno;
  @ViewChild('modalExcludeAluno') modalExcludeAluno!: ModalExcludeAluno;
- @ViewChild('modalInsertAluno') modalInsertAluno!: ModalInsertAluno;
   private authSub!: Subscription;
   private alunosSub!: Subscription;
   alunos: Aluno[] = [];
@@ -103,24 +101,6 @@ emitAlunoAtt(aluno: any){
       }
     });
   }
-  insertAluno(aluno: any){
-    this.modalInsertAluno.salvando = true;
-    this.modalInsertAluno.erro = '';
-    this.alunoService.createAluno(aluno).subscribe({
-      next: () => {
-        this.modalInsertAluno.salvando = false;
-        this.modalInsertAluno.closeAfterSave();
-        this.getAllAlunos();
-        this.mostrarToast('success', `O cadastro de ${aluno.nome} (RM ${aluno.rm}) foi concluído.`, 'Aluno cadastrado');
-      },
-      error: error => {
-        this.modalInsertAluno.salvando = false;
-        this.modalInsertAluno.erro = mensagemErroApi(error, `Não foi possível cadastrar ${aluno.nome}`);
-        this.cdr.detectChanges();
-      }
-    });
-  }
-
   getAllAlunos(){
      this.alunoService.recarregarLista();
   }

@@ -1,0 +1,52 @@
+<main class="perfil-pagina">
+  <section class="perfil-cartao" aria-labelledby="titulo-perfil">
+    <header class="perfil-cabecalho">
+      <span class="perfil-sobretitulo"><i class="pi pi-user-edit" aria-hidden="true"></i> Minha conta</span>
+      <h1 id="titulo-perfil">Editar meu perfil</h1>
+      <p>Atualize seus dados de acesso e as informações da sua conta.</p>
+    </header>
+
+    <p *ngIf="carregando" class="perfil-aviso" role="status">Carregando seus dados...</p>
+
+    <form *ngIf="!carregando && (perfilCarregado || email)" class="perfil-formulario" novalidate (ngSubmit)="salvar()">
+      <p *ngIf="erro" class="perfil-mensagem erro" role="alert">{{ erro }}</p>
+      <label class="perfil-campo" for="perfil-nome">
+        <span>Nome</span>
+        <input id="perfil-nome" pInputText name="nome" [(ngModel)]="nome" (ngModelChange)="limparMensagemErro()" maxlength="100" autocomplete="name" required />
+      </label>
+
+      <label class="perfil-campo" for="perfil-email">
+        <span>E-mail de acesso</span>
+        <input id="perfil-email" pInputText type="email" name="email" [(ngModel)]="email" (ngModelChange)="limparMensagemErro()" autocomplete="email" required />
+      </label>
+
+      <div class="perfil-separador"><span>Alteração de senha</span><small>Deixe em branco para manter sua senha atual.</small></div>
+      <label class="perfil-campo" for="perfil-senha">
+        <span>Nova senha <small>(opcional)</small></span>
+        <input id="perfil-senha" pInputText type="password" name="novaSenha" [(ngModel)]="novaSenha" autocomplete="new-password" />
+      </label>
+
+      <label class="perfil-campo" for="perfil-confirmar-senha">
+        <span>Confirmar nova senha</span>
+        <input id="perfil-confirmar-senha" pInputText type="password" name="confirmarSenha" [(ngModel)]="confirmarSenha" autocomplete="new-password" />
+      </label>
+
+      <p *ngIf="sucesso" class="perfil-mensagem sucesso" role="status">{{ sucesso }}</p>
+
+      <div class="perfil-acoes">
+        <button pButton type="button" severity="secondary" [disabled]="salvando" (click)="voltar()">
+          <i class="pi pi-arrow-left" aria-hidden="true"></i><span>Voltar</span>
+        </button>
+        <button pButton type="submit" [disabled]="salvando">
+          <i class="pi pi-save" aria-hidden="true"></i><span>{{ salvando ? 'Salvando...' : 'Salvar alterações' }}</span>
+        </button>
+      </div>
+    </form>
+
+    <div *ngIf="!carregando && !perfilCarregado && !email" class="perfil-estado-vazio">
+      <p *ngIf="erro" class="perfil-mensagem erro" role="alert">{{ erro }}</p>
+      <button pButton type="button" [disabled]="carregando" (click)="carregarPerfil()"><i class="pi pi-refresh" aria-hidden="true"></i><span>Tentar novamente</span></button>
+      <button pButton type="button" severity="secondary" (click)="voltar()"><i class="pi pi-arrow-left" aria-hidden="true"></i><span>Voltar</span></button>
+    </div>
+  </section>
+</main>

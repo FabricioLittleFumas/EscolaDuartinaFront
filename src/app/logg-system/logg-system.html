@@ -43,7 +43,12 @@
             <strong>{{ log.nomeUsuario }}</strong>
             <small>ID {{ log.usuarioId }}</small>
           </td>
-          <td class="acao"><span>{{ log.acao }}</span></td>
+          <td class="acao">
+            <strong>{{ acaoPrincipal(log.acao) }}</strong>
+            <div class="acao-detalhes" *ngIf="detalhesAcao(log.acao).length">
+              <span *ngFor="let detalhe of detalhesAcao(log.acao)">{{ detalhe }}</span>
+            </div>
+          </td>
         </tr>
       </ng-template>
       <ng-template #emptymessage>

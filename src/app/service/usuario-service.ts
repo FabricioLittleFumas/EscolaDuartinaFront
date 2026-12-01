@@ -13,6 +13,18 @@ export interface UsuarioAdmin {
   roles?: string[];
 }
 
+export interface PerfilUsuario {
+  id: number;
+  name: string;
+  email: string;
+  approved: boolean;
+}
+
+export interface PerfilAtualizado extends PerfilUsuario {
+  accessToken: string;
+  refreshToken: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -52,10 +64,22 @@ atualizarAprovacao(id: number, aprovado: boolean) {
   return this.http.patch<UsuarioAdmin>(`${API_BASE_URL}/usuario/${id}/aprovacao`, { aprovado });
 }
 
+atualizarUsuario(id: number, usuario: { name: string; email: string; password?: string }) {
+  return this.http.patch<UsuarioAdmin>(`${API_BASE_URL}/usuario/${id}`, usuario);
+}
+
 listarUsuariosPendentes(aposLogin = false) {
   return this.http.get<UsuarioAdmin[]>(`${API_BASE_URL}/usuario/pendentes`, {
     params: aposLogin ? { aposLogin: true } : {},
   });
+}
+
+meuPerfil() {
+  return this.http.get<PerfilUsuario>(`${API_BASE_URL}/usuario/perfil`);
+}
+
+atualizarMeuPerfil(perfil: { name: string; email: string; password?: string }) {
+  return this.http.patch<PerfilAtualizado>(`${API_BASE_URL}/usuario/perfil`, perfil);
 }
 
 atualizarQuantidadePendentes(aposLogin = false): void {

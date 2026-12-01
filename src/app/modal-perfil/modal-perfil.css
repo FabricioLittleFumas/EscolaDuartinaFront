@@ -1,0 +1,12 @@
+.perfil-formulario { display: grid; gap: 1rem; text-align: left; }
+.perfil-campo { display: grid; gap: .4rem; color: var(--escola-tinta); font-family: 'Arimo', sans-serif; font-weight: 600; }
+.perfil-campo input { width: 100%; }
+.perfil-campo small { color: #665c69; font-size: .78rem; font-weight: 400; }
+.perfil-aviso { padding: 1rem; color: var(--escola-tinta); text-align: center; }
+.perfil-erro { margin: 0; padding: .7rem .85rem; border: 1px solid #e5b7b2; border-radius: .6rem; background: #fff0ee; color: #8f2118; line-height: 1.45; text-align: left; }
+.perfil-acoes { display: flex; justify-content: flex-end; gap: .65rem; margin-top: .25rem; }
+
+@media (max-width: 420px) {
+  .perfil-acoes { flex-direction: column-reverse; }
+  .perfil-acoes button { width: 100%; }
+}

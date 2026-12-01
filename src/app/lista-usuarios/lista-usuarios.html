@@ -9,7 +9,7 @@
   <p-table *ngIf="hasAutority" [value]="usuarios" [paginator]="true" [rows]="10"
     [rowsPerPageOptions]="[5, 10, 20, 50]" [showCurrentPageReport]="true"
     currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} usuários"
-    [tableStyle]="{ 'min-width': '42rem' }" styleClass="p-datatable-striped">
+    [tableStyle]="{ 'min-width': '48rem' }" styleClass="p-datatable-striped">
     <ng-template #header>
       <tr>
         <th pSortableColumn="name">Nome</th>
@@ -17,6 +17,7 @@
         <th pSortableColumn="approved">Acesso</th>
         <th>Visualizar</th>
         <th>Alterar acesso</th>
+        <th>Editar perfil</th>
       </tr>
     </ng-template>
     <ng-template #body let-usuario>
@@ -35,10 +36,17 @@
             <i class="pi pi-shield" aria-hidden="true"></i>
           </button>
         </td>
+        <td>
+          <button pButton type="button" severity="secondary" class="acao"
+            (click)="editarPerfil(usuario)"
+            [attr.aria-label]="'Editar perfil de ' + usuario.name">
+            <i class="pi pi-pencil" aria-hidden="true"></i>
+          </button>
+        </td>
       </tr>
     </ng-template>
     <ng-template #emptymessage>
-      <tr><td colspan="5">{{ carregando ? 'Carregando usuários...' : 'Nenhum usuário cadastrado.' }}</td></tr>
+      <tr><td colspan="6">{{ carregando ? 'Carregando usuários...' : 'Nenhum usuário cadastrado.' }}</td></tr>
     </ng-template>
   </p-table>
   </div>
@@ -55,4 +63,5 @@
     </ng-container>
   </p-dialog>
   <app-aprovacao-usuario (aceitar)="aprovarUsuario($event)"></app-aprovacao-usuario>
+  <app-modal-edit-user #modalEditUser (salvarUsuario)="salvarEdicaoUsuario($event)"></app-modal-edit-user>
 </main>

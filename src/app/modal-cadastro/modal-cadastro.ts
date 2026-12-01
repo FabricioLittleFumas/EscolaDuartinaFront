@@ -47,6 +47,7 @@ export class ModalCadastro implements OnInit{
       return;
     }
     this.erro = '';
+    this.displayModal = false;
     this.confirm.emit(this.usuarioForm.getRawValue());
   }
 

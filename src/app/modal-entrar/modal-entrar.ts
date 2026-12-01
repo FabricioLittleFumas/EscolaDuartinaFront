@@ -44,6 +44,12 @@ export class ModalEntrar implements OnInit{
     this.cancel.emit();
   }
 
+  onDialogHide(): void {
+    // PrimeNG também pode disparar onHide quando o componente fecha o diálogo
+    // programaticamente após o login. Sincronize o estado sem emitir cancelamento.
+    this.displayModal = false;
+  }
+
   confirmDialog(): void {
     if (this.loginForm.invalid || this.salvando) {
       this.loginForm.markAllAsTouched();
@@ -51,6 +57,7 @@ export class ModalEntrar implements OnInit{
       return;
     }
     this.erro = '';
+    this.displayModal = false;
     this.confirm.emit(this.loginForm.getRawValue());
   }
 

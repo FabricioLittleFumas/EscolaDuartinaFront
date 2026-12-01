@@ -6,8 +6,8 @@ import {
   HttpEvent,
   HttpErrorResponse
 } from '@angular/common/http';
-import { Observable, throwError, BehaviorSubject } from 'rxjs';
-import { catchError, switchMap, filter, take } from 'rxjs/operators';
+import { Observable, throwError } from 'rxjs';
+import { catchError, finalize, shareReplay, switchMap, tap } from 'rxjs/operators';
 
 import { Router } from '@angular/router';
 import { TokenService } from './token-service';
@@ -15,8 +15,7 @@ import { AuthService } from '../auth-service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-
-  private refreshTokenSubject = new BehaviorSubject<string | null>(null);
+  private refreshInFlight?: Observable<{ accessToken: string; refreshToken: string }>;
 
   constructor(
     private authService:  AuthService,
@@ -49,6 +48,8 @@ export class AuthInterceptor implements HttpInterceptor {
 
           // Só renova uma sessão quando há refresh token disponível.
           if (!this.tokenService.accessToken || !this.tokenService.refreshToken) {
+            this.tokenService.clearTokens();
+            this.authService.notificarLogout();
             return throwError(() => error);
           }
 
@@ -64,31 +65,30 @@ export class AuthInterceptor implements HttpInterceptor {
   }
 
   private handle401Error(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    if (!this.tokenService.isRefreshingToken) {
+    if (!this.refreshInFlight) {
       this.tokenService.isRefreshingToken = true;
-      this.refreshTokenSubject.next(null);
-
-      return this.tokenService.refreshAccessToken().pipe(
-        switchMap((tokens) => {
-          this.tokenService.isRefreshingToken = false;
-          this.refreshTokenSubject.next(tokens.accessToken);
+      const refresh = this.tokenService.refreshAccessToken().pipe(
+        tap(tokens => {
           this.authService.notificarLogin();
-          return next.handle(this.addToken(req, tokens.accessToken));
         }),
         catchError(err => {
-          this.tokenService.isRefreshingToken = false;
           this.tokenService.clearTokens();
+          this.authService.notificarLogout();
           this.router.navigate(['/']);
           return throwError(() => err);
-        })
+        }),
+        finalize(() => {
+          this.tokenService.isRefreshingToken = false;
+          this.refreshInFlight = undefined;
+        }),
+        shareReplay({ bufferSize: 1, refCount: false })
       );
-    } else {
-      return this.refreshTokenSubject.pipe(
-        filter(token => token !== null),
-        take(1),
-        switchMap(token => next.handle(this.addToken(req, token!)))
-      );
+      this.refreshInFlight = refresh;
     }
+
+    return this.refreshInFlight.pipe(
+      switchMap(tokens => next.handle(this.addToken(req, tokens.accessToken)))
+    );
   }
 
   private addToken(req: HttpRequest<any>, token: string): HttpRequest<any> {

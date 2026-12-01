@@ -84,6 +84,7 @@ export class ModalEditAluno implements OnInit{
     this.erro = '';
     const aluno: Aluno = this.alunoForms.value;
       aluno.id = this.aluno.id;
+      this.displayModal = false;
       this.emitAlunoAtt.emit(aluno);
   }
 }

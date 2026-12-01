@@ -49,6 +49,14 @@ export class LoggSystem implements OnInit, OnDestroy {
     this.buscaAcao$.next(valor);
   }
 
+  acaoPrincipal(acao: string): string {
+    return acao.split(' | ')[0] || acao;
+  }
+
+  detalhesAcao(acao: string): string[] {
+    return acao.split(' | ').slice(1);
+  }
+
   onLazyLoad(event: { first?: number | null; rows?: number | null }): void {
     const first = event.first ?? this.first;
     const size = event.rows ?? this.pageSize;

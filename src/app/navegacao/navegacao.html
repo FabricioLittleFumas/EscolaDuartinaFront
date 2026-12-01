@@ -10,8 +10,19 @@
         
                 <div class="flex items-center gap-2">
                     <input (ngModelChange)="onBuscar($event)" type="text" [(ngModel)]="termoBusca" pInputText placeholder="Pesquisar" class="w-36" />
-                    <p-avatar label="ED" shape="circle" aria-label="Abrir acesso à conta"
-                     (click)="modalEntrar.showDialog()" />
+                    <div class="perfil-menu" *ngIf="autenticado">
+                      <button class="perfil-trigger" type="button" aria-label="Opções do perfil" aria-haspopup="menu"
+                        [attr.aria-expanded]="perfilMenuAberto" (click)="alternarMenuPerfil()"
+                        (keydown.escape)="perfilMenuAberto = false">
+                        <p-avatar label="ED" shape="circle" aria-hidden="true" />
+                      </button>
+                      <div class="perfil-submenu" [class.aberto]="perfilMenuAberto" role="menu">
+                        <button type="button" role="menuitem" (click)="abrirEdicaoPerfil()">
+                          <i class="pi pi-user-edit" aria-hidden="true"></i>
+                          <span>Editar meu perfil</span>
+                        </button>
+                      </div>
+                    </div>
                 </div>
            
             </ng-template>

@@ -9,16 +9,18 @@ import { AuthService } from '../auth-service';
 import { UsuarioAdmin, UsuarioService } from '../service/usuario-service';
 import { AprovacaoUsuario } from '../aprovacao-usuario/aprovacao-usuario';
 import { mensagemErroApi } from '../utils/http-error-message';
+import { EdicaoUsuario, ModalEditUser } from '../modal-edit-user/modal-edit-user';
 
 @Component({
   selector: 'app-lista-usuarios',
   standalone: true,
-  imports: [CommonModule, TableModule, ButtonModule, DialogModule, AprovacaoUsuario],
+  imports: [CommonModule, TableModule, ButtonModule, DialogModule, AprovacaoUsuario, ModalEditUser],
   templateUrl: './lista-usuarios.html',
   styleUrl: './lista-usuarios.css'
 })
 export class ListaUsuarios implements OnInit, OnDestroy {
   @ViewChild(AprovacaoUsuario) modalAprovacao!: AprovacaoUsuario;
+  @ViewChild('modalEditUser') modalEditUser!: ModalEditUser;
   usuarios: UsuarioAdmin[] = [];
   carregando = false;
   erro = '';
@@ -48,6 +50,7 @@ export class ListaUsuarios implements OnInit, OnDestroy {
     this.usuarioService.listarUsuarios().subscribe({
       next: usuarios => {
         this.usuarios = usuarios;
+        this.usuarioService.definirQuantidadePendentes(usuarios.filter(usuario => !usuario.approved).length);
         this.carregando = false;
         this.cdr.detectChanges();
       },
@@ -73,6 +76,28 @@ export class ListaUsuarios implements OnInit, OnDestroy {
     this.modalAprovacao.showDialog(usuario);
   }
 
+  editarPerfil(usuario: UsuarioAdmin): void {
+    this.modalEditUser?.showDialog(usuario);
+  }
+
+  salvarEdicaoUsuario(edicao: EdicaoUsuario): void {
+    this.usuarioService.atualizarUsuario(edicao.id, edicao).subscribe({
+      next: atualizado => {
+        this.usuarios = this.usuarios.map(usuario => usuario.id === atualizado.id
+          ? { ...usuario, ...atualizado }
+          : usuario);
+        this.modalEditUser.concluirSalvamento();
+        this.cdr.detectChanges();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.modalEditUser.falharSalvamento(
+          mensagemErroApi(error, 'Não foi possível atualizar o perfil deste usuário.')
+        );
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
   aprovarUsuario(usuario: UsuarioAdmin): void {
     this.modalAprovacao.salvando = true;
     this.modalAprovacao.erro = '';
@@ -82,6 +107,7 @@ export class ListaUsuarios implements OnInit, OnDestroy {
         this.usuarios = this.usuarios.map(item => item.id === usuario.id
           ? { ...item, ...atualizado, approved: atualizado?.approved ?? aprovado }
           : item);
+        this.usuarioService.definirQuantidadePendentes(this.usuarios.filter(item => !item.approved).length);
         this.modalAprovacao.concluirComSucesso(aprovado
           ? `O acesso de ${usuario.name} foi liberado. A pessoa já pode entrar no sistema.`
           : `O acesso de ${usuario.name} foi revogado. A pessoa precisará de nova liberação para entrar.`);

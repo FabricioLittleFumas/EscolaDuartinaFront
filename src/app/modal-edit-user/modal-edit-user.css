@@ -1,0 +1,15 @@
+.usuario-formulario { display: grid; gap: 1rem; text-align: left; }
+.usuario-campo { display: grid; gap: .4rem; color: var(--escola-tinta, #302335); font: 600 .88rem 'Arimo', sans-serif; }
+.usuario-campo input { width: 100%; }
+.usuario-campo small { color: #766d79; font-size: .78rem; font-weight: 400; }
+.usuario-separador { display: grid; gap: .25rem; margin-top: .35rem; padding-top: 1rem; border-top: 1px solid #eee6ef; color: #49354c; font: 700 .88rem 'Arimo', sans-serif; }
+.usuario-separador small { color: #766d79; font: 400 .78rem/1.45 'Arimo', sans-serif; }
+.usuario-erro { margin: 0; padding: .7rem .85rem; border: 1px solid #e5b7b2; border-radius: .6rem; background: #fff0ee; color: #8f2118; font: 400 .86rem/1.45 'Arimo', sans-serif; }
+.usuario-acoes { display: flex; justify-content: flex-end; gap: .65rem; margin-top: .25rem; }
+.usuario-acoes button { display: inline-flex; align-items: center; gap: .45rem; font-family: 'Arimo', sans-serif; }
+:host ::ng-deep .modal-edit-user .p-dialog-title { color: #302335; font: 700 1.5rem 'Dosis', sans-serif; }
+
+@media (max-width: 420px) {
+  .usuario-acoes { flex-direction: column-reverse; }
+  .usuario-acoes button { width: 100%; justify-content: center; }
+}

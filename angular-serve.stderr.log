@@ -1,0 +1,13 @@
+npm notice run escola-duartina@0.0.0 start
+npm notice run ng serve --host 0.0.0.0 --host 0.0.0.0 --port 4200
+Option 'host' has been specified multiple times. The value '0.0.0.0' will be used.
+
+Warning: This is a simple server for use in testing or debugging Angular applications
+locally. It hasn't been reviewed for security issues.
+
+Binding this server to an open connection can result in compromising your application or
+computer. Using a different host than the one passed to the "--host" flag might result in
+websocket connection issues.
+    
+08:23:28 [vite] (client) [console.error] Falha ao carregar página de alunos: { headers: { headers: {}, normalizedNames: {}, lazyInit: undefined, lazyUpdate: null }, status: 0, statusText: "Unknown Error", url: "http://192.168.0.14:8081/APIEscolaDuartina/alunos/paginado?page=0&size=10&sort=nome&direction=ASC&nome=", ok: false, type: undefined, redirected: undefined, responseType: undefined, name: "HttpErrorResponse", message: "Http failure response for http://192.168.0.14:8081/APIEscolaDuartina/alunos/paginado?page=0&size=10&sort=nome&direction=ASC&nome=: 0 undefined", error: [TypeError: Failed to fetch] }
+08:23:55 [vite] (client) [console.error] Falha ao carregar página de alunos: { headers: { headers: {}, normalizedNames: {}, lazyInit: undefined, lazyUpdate: null }, status: 0, statusText: "Unknown Error", url: "http://192.168.0.14:8081/APIEscolaDuartina/alunos/paginado?page=0&size=10&sort=nome&direction=ASC&nome=", ok: false, type: undefined, redirected: undefined, responseType: undefined, name: "HttpErrorResponse", message: "Http failure response for http://192.168.0.14:8081/APIEscolaDuartina/alunos/paginado?page=0&size=10&sort=nome&direction=ASC&nome=: 0 undefined", error: [TypeError: Failed to fetch] }

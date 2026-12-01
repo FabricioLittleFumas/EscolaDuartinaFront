@@ -26,7 +26,6 @@
                     <th pSortableColumn="nome">Nome <p-sort-icon field="nome" /></th>
                      <th pSortableColumn="data_nascimento">Data de nascimento <p-sort-icon field="data_nascimento" /></th>
                     <th pSortableColumn="unidade">Unidade <p-sort-icon field="unidade" /></th>
-                     <th *ngIf="hasAutority">Inserir</th>
                      <th>Visualizar</th>
                   <th *ngIf="hasAutority">Editar</th>
                   <th *ngIf="hasAutority">Excluir</th>
@@ -38,11 +37,6 @@
                     <td>{{ aluno.nome | capitalize }}</td>
                     <td>{{ aluno.data_nascimento | date:'dd/MM/yyyy'}}</td>
                      <td>{{ aluno.unidade }}</td>
-                     <td *ngIf="hasAutority">
-                      <button pButton type="button" severity="secondary" class="acao-aluno" (click)="modalInsertAluno.showDialog(aluno)" [attr.aria-label]="'Abrir ações de ' + aluno.nome">
-                        <i class="pi pi-search" aria-hidden="true"></i>
-                      </button>
-                    </td>
                      <td>
                       <button pButton type="button" severity="secondary" class="acao-aluno" (click)="modalViewAluno.showDialog(aluno)" [attr.aria-label]="'Visualizar ' + aluno.nome">
                         <i class="pi pi-eye" aria-hidden="true"></i>
@@ -64,7 +58,6 @@
                 </ng-template>
             </p-table>
             </div>
-            <app-modal-insert-aluno #modalInsertAluno (insertAluno)="insertAluno($event)" ></app-modal-insert-aluno>
             <app-modal-edit-aluno #modalEditAluno (emitAlunoAtt)="emitAlunoAtt($event)"></app-modal-edit-aluno>
 
         

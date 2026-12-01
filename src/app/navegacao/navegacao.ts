@@ -1,4 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { AvatarModule } from 'primeng/avatar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BadgeModule } from 'primeng/badge';
@@ -29,7 +30,7 @@ import { mensagemErroApi } from '../utils/http-error-message';
 
 @Component({
   selector: 'app-navegacao',
-  imports: [ModalInsertAluno, ToastModule,MenubarModule, RippleModule, BadgeModule,
+  imports: [CommonModule, ModalInsertAluno, ToastModule,MenubarModule, RippleModule, BadgeModule,
     AvatarModule, DialogModule, ButtonModule, InputTextModule, FormsModule, RouterLink, ModalEntrar, ModalCadastro],
   templateUrl: './navegacao.html',
   providers: [MessageService],
@@ -50,6 +51,11 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
   roleUSER: boolean | undefined;
   value: any;
   items: MenuItem[] | undefined;
+  perfilMenuAberto = false;
+
+  get autenticado(): boolean {
+    return this.authService.isLoggedIn();
+  }
 
   constructor(
     private authService: AuthService,
@@ -138,7 +144,6 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
     const isAdmin = this.authService.temAuthority('ADMIN');
     const isAuthenticated = this.authService.isLoggedIn();
     this.items = [
-      { label: 'Ouvir PDF', icon: 'pi pi-headphones', routerLink: ['/leitura-pdf'], visible: this.authService.isLoggedIn() },
       {
         label: 'Início',
         routerLink: ['/home'],
@@ -155,12 +160,19 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
         visible: isAuthenticated,
         icon: 'pi pi-users',
         items: [
-          { label: 'Cadastrar aluno',
-            command: () => {
-          if (this.modalInsertAluno) this.modalInsertAluno.showDialog(new Aluno(1,'','',new Date()))}
-          ,
-             visible: isUser, icon: 'pi pi-user-plus' },
-          { label: 'Consultar alunos', routerLink: ['/home'], fragment: 'lista-alunos', visible: isAuthenticated, icon: 'pi pi-search' },
+          {
+            label: 'Cadastrar aluno',
+            command: () => this.abrirModalInserirAluno(),
+            visible: isUser,
+            icon: 'pi pi-user-plus'
+          },
+          {
+            label: 'Consultar alunos',
+            routerLink: ['/home'],
+            fragment: 'lista-alunos',
+            visible: isAuthenticated,
+            icon: 'pi pi-search'
+          }
         ]
       },
       {
@@ -178,18 +190,12 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
         }
       },
       {
-        label: 'Autorização',
-        icon: 'pi pi-user-edit',
-        routerLink: ['/autorizacao-usuario'],
-        visible: isAdmin,
-        badge: isAdmin && this.quantidadePendentes > 0 ? String(this.quantidadePendentes) : undefined,
-        badgeStyleClass: 'badge-autorizacao'
-      },
-      {
         label: 'Usuários',
         icon: 'pi pi-users',
         routerLink: ['/usuarios'],
-        visible: isAdmin
+        visible: isAdmin,
+        badge: isAdmin && this.quantidadePendentes > 0 ? String(this.quantidadePendentes) : undefined,
+        badgeStyleClass: 'badge-autorizacao'
       },
       {
         label: 'Logs do sistema',
@@ -228,7 +234,8 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
       this.usuarioService.atualizarQuantidadePendentes();
     }
     interval(3000).pipe(takeUntil(this.destroy$)).subscribe(() => {
-      if (this.authService.temAuthority('ADMIN')) {
+      const rotaAtual = this.router.url.split(/[?#]/)[0];
+      if (this.authService.temAuthority('ADMIN') && rotaAtual !== '/myProfile') {
         this.usuarioService.atualizarQuantidadePendentes();
       }
     });
@@ -246,6 +253,20 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
 
   onBuscar(valor: string) {
     this.buscaSubject.next(valor);
+  }
+
+  alternarMenuPerfil(): void {
+    this.perfilMenuAberto = !this.perfilMenuAberto;
+  }
+
+  abrirEdicaoPerfil(): void {
+    this.perfilMenuAberto = false;
+    if (!this.autenticado) return;
+    void this.router.navigate(['/myProfile']);
+  }
+
+  private abrirModalInserirAluno(): void {
+    this.modalInsertAluno?.showDialog(new Aluno(1, '', '', new Date()));
   }
 
   ngOnDestroy(): void {
@@ -270,6 +291,7 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
     this.alunoService.createAluno(aluno).subscribe((next) =>{
       this.modalInsertAluno.salvando = false;
       this.modalInsertAluno.closeAfterSave();
+      this.alunoService.recarregarLista();
       this.mostrarToast('success', `O cadastro de ${aluno.nome} (RM ${aluno.rm}) foi concluído.`, 'Aluno cadastrado');
     },
     (error) => {
