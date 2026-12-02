@@ -1,2 +1,16 @@
+<<<<<<< Updated upstream
 Node packages may not be installed. Try installing with 'npm install'.
 Error: Could not find the '@angular/build:dev-server' builder's node package.
+=======
+npm notice run escola-duartina@0.0.0 start
+npm notice run ng serve --host 0.0.0.0
+
+Warning: This is a simple server for use in testing or debugging Angular applications
+locally. It hasn't been reviewed for security issues.
+
+Binding this server to an open connection can result in compromising your application or
+computer. Using a different host than the one passed to the "--host" flag might result in
+websocket connection issues.
+    
+13:57:51 [vite] (client) [console.error] Falha ao carregar página de alunos: { headers: { headers: {}, normalizedNames: {}, lazyInit: undefined, lazyUpdate: null }, status: 0, statusText: "Unknown Error", url: "http://192.168.0.14:8081/APIEscolaDuartina/alunos/paginado?page=0&size=10&sort=nome&direction=ASC&nome=", ok: false, type: undefined, redirected: undefined, responseType: undefined, name: "HttpErrorResponse", message: "Http failure response for http://192.168.0.14:8081/APIEscolaDuartina/alunos/paginado?page=0&size=10&sort=nome&direction=ASC&nome=: 0 undefined", error: [TypeError: Failed to fetch] }
+>>>>>>> Stashed changes

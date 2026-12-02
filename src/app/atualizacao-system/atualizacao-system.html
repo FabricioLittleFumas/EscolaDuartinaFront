@@ -1,0 +1,67 @@
+<main class="atualizacao-container">
+  <header class="cabecalho">
+    <div>
+      <span class="sobretitulo">Manutenção</span>
+      <h1>Atualização do sistema</h1>
+      <p>Confira se há commits novos nos repositórios da aplicação e da API.</p>
+    </div>
+    <i class="pi pi-cloud-download" aria-hidden="true"></i>
+  </header>
+
+  <section class="acoes" aria-label="Ações de atualização">
+    <button pButton type="button" [disabled]="verificando || atualizando" (click)="verificarAtualizacao()">
+      <i [class]="verificando ? 'pi pi-spin pi-spinner' : 'pi pi-refresh'" aria-hidden="true"></i>
+      <span>{{ verificando ? 'Verificando...' : 'Verificar atualização' }}</span>
+    </button>
+    <button pButton type="button" severity="secondary"
+      [disabled]="!resultadoVerificado || !haAtualizacao || verificando || atualizando" (click)="atualizar()">
+      <i [class]="atualizando ? 'pi pi-spin pi-spinner' : 'pi pi-download'" aria-hidden="true"></i>
+      <span>{{ atualizando ? 'Atualizando...' : 'Atualizar' }}</span>
+    </button>
+  </section>
+
+  <p class="aviso" *ngIf="!resultadoVerificado && !verificando && !erro">
+    Selecione “Verificar atualização” para consultar a branch master no GitHub.
+  </p>
+  <p class="aviso carregando" *ngIf="verificando" role="status">Consultando os repositórios...</p>
+  <p class="aviso carregando" *ngIf="atualizando" role="status">Aplicando os commits nos checkouts locais...</p>
+  <section class="progresso-atualizacao" *ngIf="atualizando" aria-live="polite" aria-atomic="true">
+    <div class="progresso-cabecalho">
+      <strong>{{ progressoMensagem }}</strong>
+      <span>{{ percentualAtualizacao }}%</span>
+    </div>
+    <progress max="100" [value]="percentualAtualizacao" [attr.aria-label]="'Atualização ' + percentualAtualizacao + '%'">
+      {{ percentualAtualizacao }}%
+    </progress>
+    <small>O percentual acompanha as etapas concluídas em cada repositório.</small>
+  </section>
+  <p class="erro" *ngIf="erro" role="alert">{{ erro }}</p>
+  <p class="sucesso" *ngIf="mensagemAtualizacao" role="status">{{ mensagemAtualizacao }}</p>
+
+  <section class="repositorios" *ngIf="resultadoVerificado" aria-label="Resultado da verificação">
+    <article class="repositorio" *ngFor="let repo of repositorios">
+      <div class="repo-titulo">
+        <div>
+          <h2>{{ repo.nome }}</h2>
+          <a [href]="'https://github.com/' + repo.owner + '/' + repo.repo" target="_blank" rel="noopener noreferrer">
+            {{ repo.owner }}/{{ repo.repo }}
+          </a>
+        </div>
+        <span class="estado" [class.disponivel]="(repo.quantidade ?? 0) > 0" *ngIf="!repo.erro">
+          {{ repo.quantidade === undefined ? 'Comparando...' : repo.quantidade > 0 ? repo.quantidade + ' commit(s) novo(s)' : 'Atualizado' }}
+        </span>
+      </div>
+      <p class="commit" *ngIf="repo.mensagem"><strong>Último commit:</strong> {{ repo.mensagem }}</p>
+      <p class="data" *ngIf="repo.data">Publicado em {{ repo.data | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p class="resultado-repo" *ngIf="repo.resultado" [class.falha]="repo.resultado.startsWith('Não foi possível atualizar')">{{ repo.resultado }}</p>
+      <p class="erro" *ngIf="repo.erro">{{ repo.erro }}</p>
+    </article>
+  </section>
+
+  <p class="nota" *ngIf="resultadoVerificado && haAtualizacao && !atualizando">
+    Atualizar aplica os commits nos checkouts locais usando avanço rápido do Git.
+  </p>
+  <p class="sucesso" *ngIf="resultadoVerificado && !haAtualizacao && !erro">
+    Os dois repositórios já estão na versão mais recente conhecida localmente.
+  </p>
+</main>

@@ -1,0 +1,29 @@
+<<<<<<< Updated upstream
+=======
+> Building...
+√ Building...
+Initial chunk files | Names              |  Raw size
+styles.css          | styles             | 475.01 kB | 
+main.js             | main               | 313.42 kB | 
+chunk-MG5P4NBR.js   | -                  |  34.12 kB | 
+chunk-PH3SFUEO.js   | -                  |   9.26 kB | 
+chunk-CZJLB7T5.js   | -                  |   1.13 kB | 
+chunk-EAODND2C.js   | -                  | 333 bytes | 
+
+                    | Initial total      | 833.27 kB
+
+Lazy chunk files    | Names              |  Raw size
+chunk-EET4S2PW.js   | atualizacao-system |  28.94 kB | 
+chunk-ZRBTZECV.js   | my-profile         |  28.34 kB | 
+chunk-OFKHCIWQ.js   | landing-page       | 201 bytes | 
+
+Application bundle generation complete. [90.631 seconds] - 2026-12-01T16:53:22.707Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  ➜  Local:   http://localhost:4200/
+  ➜  Network: http://192.168.0.14:4200/    Ethernet 2
+  ➜  Network: http://54.232.189.113:4200/  Topaz Loopback
+  ➜  Network: http://172.25.224.1:4200/    vEthernet (Default …
+  ➜  press h + enter to show help
+>>>>>>> Stashed changes

@@ -197,6 +197,11 @@ export class Navegacao implements OnInit, AfterViewInit, OnDestroy {
         badge: isAdmin && this.quantidadePendentes > 0 ? String(this.quantidadePendentes) : undefined,
         badgeStyleClass: 'badge-autorizacao'
       },
+      ...(isAdmin ? [{
+        label: 'Atualização',
+        icon: 'pi pi-cloud-download',
+        routerLink: ['/atualizacao-system'],
+      }] : []),
       {
         label: 'Logs do sistema',
         icon: 'pi pi-history',

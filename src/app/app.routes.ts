@@ -24,5 +24,11 @@ export const routes: Routes = [
   },
   { path: 'usuarios', component: ListaUsuarios, canActivate: [() => inject(AuthService).temAuthority('ADMIN') || inject(Router).createUrlTree(['/home'])] },
   { path: 'log-system', component: LoggSystem, canActivate: [podeAcessarLogSystem] },
+  {
+    path: 'atualizacao-system',
+    title: 'Atualização | EMEF José Sabbag',
+    canActivate: [podeAcessarLogSystem],
+    loadComponent: () => import('./atualizacao-system/atualizacao-system').then(({ AtualizacaoSystem }) => AtualizacaoSystem),
+  },
   // { path: 'lista', component: ListaAlunos }
 ];
